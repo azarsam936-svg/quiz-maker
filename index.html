@@ -98,6 +98,12 @@
     .preview-opt:hover { border-color:#0f3460; }
     .preview-opt.correct-selected { border-color:#2e7d32; background:#e8f5e9; }
     .preview-opt input { width:auto; }
+    .img-box { margin-bottom:14px; }
+    .img-box .img-thumb { max-width:100%; max-height:260px; border-radius:12px; border:1px solid #ddd; display:block; margin:0 auto 8px; background:#fff; }
+    .img-actions { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+    .img-btn { padding:8px 16px; border-radius:10px; border:2px dashed #0f3460; background:#f4f6fc; color:#0f3460; font-size:13.5px; font-weight:bold; cursor:pointer; font-family:inherit; }
+    .img-btn:hover { background:#e8eaf6; }
+    .img-btn.del { border-color:#e94560; color:#e94560; background:#fff5f7; }
     .score-row { display:flex; align-items:center; gap:10px; margin-top:12px; }
     .score-row label { font-size:13.5px; color:#555; font-weight:bold; white-space:nowrap; }
     .score-row input { width:90px; padding:8px 10px; }
@@ -127,6 +133,60 @@
     }
 
     .footer-tag { text-align:center; color:#cbd5f5; font-size:12px; margin-top:16px; }
+
+    .ai-wrap { margin-bottom:16px; }
+    .ai-bar { display:flex; justify-content:flex-end; }
+    .ai-toggle { display:inline-flex; align-items:center; gap:8px; direction:ltr; padding:8px 16px 8px 12px; border:1px solid rgba(255,255,255,.08); border-radius:999px; background:#0e1018; color:#fff; font-size:12.5px; font-weight:600; letter-spacing:.5px; cursor:pointer; font-family:'Segoe UI',Tahoma,sans-serif; box-shadow:0 4px 14px rgba(0,0,0,.3); transition:.2s; }
+    .ai-toggle:hover { transform:translateY(-1px); border-color:rgba(233,69,96,.5); box-shadow:0 8px 20px rgba(0,0,0,.4); }
+    .ai-toggle svg { width:15px; height:15px; flex-shrink:0; }
+    .ai-toggle .ai-sparkle { color:#ff7d93; }
+
+    /* ---- AI page (dark) ---- */
+    .ai-page { position:fixed; inset:0; z-index:1000; display:none; background:#07080d; color:#e6e8f0; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+    .ai-page.show { display:block; animation:aiFade .22s ease; }
+    @keyframes aiFade { from { opacity:0; } to { opacity:1; } }
+    .ai-page::before { content:''; position:fixed; inset:0; pointer-events:none; background:radial-gradient(600px 300px at 85% -5%, rgba(233,69,96,.12), transparent 70%), radial-gradient(500px 300px at 10% 110%, rgba(15,52,96,.35), transparent 70%); }
+    .ai-inner { position:relative; max-width:640px; margin:0 auto; padding:22px 18px 40px; }
+    .ai-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:26px; }
+    .ai-title { display:flex; align-items:center; gap:10px; direction:ltr; font-size:15px; font-weight:700; letter-spacing:.6px; color:#fff; }
+    .ai-title svg { width:18px; height:18px; color:#ff7d93; }
+    .ai-top-actions { display:flex; gap:8px; }
+    .ai-chip { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:10px; border:1px solid #232738; background:#0e1018; color:#c9cde0; font-size:13px; font-family:inherit; cursor:pointer; transition:.2s; }
+    .ai-chip:hover { border-color:#e94560; color:#fff; }
+    .ai-chip svg { width:14px; height:14px; }
+
+    .ai-card { background:#0e1018; border:1px solid #1c2030; border-radius:16px; padding:18px; margin-bottom:12px; }
+    .ai-card-head { display:flex; align-items:center; gap:12px; margin-bottom:4px; }
+    .ai-num { width:24px; height:24px; border-radius:7px; background:#1a1e2e; border:1px solid #2a3047; color:#ff7d93; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .ai-step-title { font-size:14.5px; font-weight:700; color:#fff; }
+    .ai-card textarea { margin-top:12px; min-height:110px; font-size:13.5px; background:#080a11; color:#dfe3f2; border:1px solid #20253a; border-radius:12px; }
+    .ai-card textarea::placeholder { color:#566; }
+    .ai-card textarea:focus { border-color:#e94560; background:#080a11; box-shadow:0 0 0 3px rgba(233,69,96,.12); }
+    .ai-card textarea.prompt-out { min-height:150px; color:#aab0c8; }
+    .ai-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .ai-page .btn { background:#e94560; border-radius:10px; font-weight:600; }
+    .ai-page .btn:hover { box-shadow:0 8px 20px rgba(233,69,96,.3); }
+    .ai-page .btn.secondary { background:#161a28; color:#c9cde0; border:1px solid #232738; }
+    .btn.small { padding:10px 18px; font-size:13.5px; }
+    .ai-msg { margin-top:12px; padding:10px 12px; border-radius:10px; font-size:13px; line-height:1.9; display:none; }
+    .ai-msg.ok { display:block; background:rgba(46,125,50,.14); color:#81c784; border:1px solid rgba(129,199,132,.25); }
+    .ai-msg.bad { display:block; background:rgba(233,69,96,.12); color:#ff8fa3; border:1px solid rgba(233,69,96,.3); }
+
+    /* ---- guide ---- */
+    .ai-guide { display:none; }
+    .ai-guide.show { display:block; }
+    .ai-guide h3 { color:#fff; font-size:16px; margin-bottom:16px; }
+    .ai-guide .g-item { background:#0e1018; border:1px solid #1c2030; border-radius:14px; padding:16px 18px; margin-bottom:10px; }
+    .ai-guide .g-item b { display:block; color:#ff7d93; font-size:13.5px; margin-bottom:6px; }
+    .ai-guide .g-item p { color:#aab0c8; font-size:13.5px; line-height:2; }
+    .expl-input { margin-top:12px; }
+    .expl-input label { font-size:13.5px; color:#555; font-weight:bold; display:block; margin-bottom:4px; }
+    .expl-input textarea { min-height:60px; font-size:14px; }
+
+    .report-box { margin-top:12px; padding:14px 16px; border:2px dashed #e94560; border-radius:14px; background:linear-gradient(135deg,#fff5f7,#f4f6fc); }
+    .pw-row { display:flex; gap:8px; align-items:stretch; }
+    .pw-row input { flex:1; direction:ltr; text-align:left; letter-spacing:1px; }
+    .pw-row .img-btn { white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -197,6 +257,21 @@
                 <div class="toggle-btn" data-val="no" onclick="selectShowCorrect('no')">نمایش داده نشود</div>
             </div>
 
+            <label class="field-label">نمایش کارنامه به دانش‌آموز</label>
+            <div class="toggle-group">
+                <div class="toggle-btn selected" data-val="off" onclick="selectReport('off')">غیرفعال</div>
+                <div class="toggle-btn" data-val="on" onclick="selectReport('on')">فعال (با رمز)</div>
+            </div>
+            <p class="hint">در حالت «فعال»، دانش‌آموز پس از دادن آزمون با وارد کردن رمز، کارنامه خود را می‌بیند: متن سوالات، پاسخ خودش، پاسخ صحیح و تحلیل (در صورت وجود).</p>
+            <div class="report-box" id="reportBox" style="display:none;">
+                <label class="field-label" style="margin-top:0;">رمز مشاهده کارنامه</label>
+                <div class="pw-row">
+                    <input type="text" id="f_reportPass" placeholder="مثلاً: sama1405" autocomplete="off" maxlength="40">
+                    <button type="button" class="img-btn" onclick="genReportPass()">🎲 ساخت رمز</button>
+                </div>
+                <p class="hint">حداقل ۴ نویسه. حروف بزرگ و کوچک انگلیسی تفاوتی ندارند. رمز را هر زمان که خواستید به دانش‌آموزان اعلام کنید.</p>
+            </div>
+
             <div class="btn-row">
                 <span></span>
                 <button class="btn" onclick="goStep2()">مرحله بعد ➡</button>
@@ -206,6 +281,62 @@
         <!-- STEP 2 -->
         <div class="panel" id="panel2">
             <h2 class="panel-title">ورود سوالات</h2>
+
+            <div class="ai-wrap" id="aiBox">
+                <div class="ai-bar">
+                    <button type="button" class="ai-toggle" id="aiToggle" onclick="openAiPage()" title="AI Automated">
+                        <svg class="ai-sparkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 11l.9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13zM5 14l.7 2 2 .7-2 .7L5 19.4l-.7-2-2-.7 2-.7L5 14z"/></svg>
+                        <span>AI Automated</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="ai-page" id="aiPage" role="dialog" aria-modal="true" aria-label="AI Automated">
+                <div class="ai-inner">
+                    <div class="ai-top">
+                        <div class="ai-title"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 11l.9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13zM5 14l.7 2 2 .7-2 .7L5 19.4l-.7-2-2-.7 2-.7L5 14z"/></svg><span>AI Automated</span></div>
+                        <div class="ai-top-actions">
+                            <button type="button" class="ai-chip" id="aiGuideBtn" onclick="toggleAiGuide()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>
+                                <span id="aiGuideLabel">راهنما</span>
+                            </button>
+                            <button type="button" class="ai-chip" onclick="closeAiPage()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                                <span>بستن</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="aiMain">
+                        <div class="ai-card">
+                            <div class="ai-card-head"><div class="ai-num">1</div><div class="ai-step-title">پرامپت</div></div>
+                            <div class="ai-actions">
+                                <button type="button" class="btn small" onclick="generateAiPrompt()">ساخت پرامپت</button>
+                                <button type="button" class="btn small secondary" id="copyPromptBtn" onclick="copyAiPrompt()" style="display:none;">کپی</button>
+                            </div>
+                            <textarea id="aiPrompt" class="prompt-out" readonly style="display:none;"></textarea>
+                        </div>
+
+                        <div class="ai-card">
+                            <div class="ai-card-head"><div class="ai-num">2</div><div class="ai-step-title">پاسخ هوش مصنوعی</div></div>
+                            <textarea id="aiResponse" placeholder="JSON را اینجا پیست کنید"></textarea>
+                            <div class="ai-actions">
+                                <button type="button" class="btn small" onclick="importAiResponse()">درج سوالات</button>
+                            </div>
+                            <div class="ai-msg" id="aiMsg"></div>
+                        </div>
+                    </div>
+
+                    <div class="ai-guide" id="aiGuide">
+                        <h3>راهنما</h3>
+                        <div class="g-item"><b>ساخت پرامپت</b><p>پرامپت بر اساس اطلاعاتی که در مرحله ۱ وارد کرده‌اید ساخته می‌شود. آن را کپی کنید.</p></div>
+                        <div class="g-item"><b>ارسال به هوش مصنوعی</b><p>پرامپت را در ChatGPT، Claude، Gemini یا هر هوش مصنوعی دیگر بفرستید و پاسخ را کامل کپی کنید.</p></div>
+                        <div class="g-item"><b>درج سوالات</b><p>پاسخ (JSON) را در کادر پیست کنید و «درج سوالات» را بزنید تا سوالات به‌صورت خودکار وارد شوند.</p></div>
+                        <div class="g-item"><b>پاسخ تشریحی</b><p>پاسخ تشریحی فقط وقتی نمایش داده می‌شود که در مرحله ۱ گزینه «نمایش داده شود» را انتخاب کرده باشید.</p></div>
+                        <div class="g-item"><b>بررسی نهایی</b><p>سوالات درج‌شده را حتماً بررسی کنید؛ هوش مصنوعی ممکن است اشتباه کند.</p></div>
+                    </div>
+                </div>
+            </div>
             <p class="hint" style="margin-bottom:14px;">
                 هر سوال را در یک کادر، طبق این الگو وارد کنید (سطر اول: متن سوال، ۴ سطر بعد: گزینه‌ها):<br>
                 کدام مورد نمونه‌ای از تغییر شیمیایی است؟<br>
@@ -248,9 +379,10 @@
 </div>
 
 <script>
+let EXAM_ID = 'e' + Date.now().toString(36) + Math.random().toString(36).substr(2,6);
 let state = {
     topic:'', lesson:'', designer:'', desc:'', totalScore:20, count:0, duration:40,
-    attempts:'once', showCorrect:'yes',
+    attempts:'once', showCorrect:'yes', reportOn:false, reportPass:'',
     questions: [] // {question, options:[4], correctIndex, score}
 };
 
@@ -307,6 +439,12 @@ function goStep2(){
         return;
     }
 
+    state.reportPass = document.getElementById('f_reportPass').value.trim();
+    if(state.reportOn && normPw(state.reportPass).length < 4){
+        showError('برای فعال بودن نمایش کارنامه، یک رمز حداقل ۴ نویسه‌ای وارد کنید.');
+        return;
+    }
+
     buildQuestionInputs();
     goStep(2);
 }
@@ -333,6 +471,156 @@ function toFa(n){
 }
 function escapeHtml(s){
     return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ---------- AI PROMPT & IMPORT ----------
+function openAiPage(){
+    document.getElementById('aiPage').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    setAiGuide(false);
+}
+function closeAiPage(){
+    document.getElementById('aiPage').classList.remove('show');
+    document.body.style.overflow = '';
+}
+function setAiGuide(on){
+    document.getElementById('aiGuide').classList.toggle('show', on);
+    document.getElementById('aiMain').style.display = on ? 'none' : 'block';
+    document.getElementById('aiGuideLabel').textContent = on ? 'بازگشت' : 'راهنما';
+    document.getElementById('aiPage').scrollTop = 0;
+}
+function toggleAiGuide(){
+    setAiGuide(!document.getElementById('aiGuide').classList.contains('show'));
+}
+document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.getElementById('aiPage').classList.contains('show')) closeAiPage();
+});
+
+function generateAiPrompt(){
+    const n = state.count;
+    const L = [];
+    L.push('تو یک دبیر باتجربه و طراح سوال درس علوم تجربی هستی. لطفاً یک آزمون چهارگزینه‌ای با مشخصات زیر طراحی کن:');
+    L.push('');
+    L.push('موضوع آزمون: ' + state.topic);
+    L.push('درس / سرفصل: ' + state.lesson);
+    if(state.desc){ L.push('توضیحات و نکات مورد نظر: ' + state.desc); }
+    L.push('تعداد سوالات: ' + n);
+    L.push('');
+    L.push('قوانین:');
+    L.push('۱. دقیقاً ' + n + ' سوال طراحی کن. هر سوال دقیقاً ۴ گزینه و فقط یک پاسخ صحیح داشته باشد.');
+    L.push('۲. سوالات از نظر علمی دقیق، متناسب با سطح دانش‌آموزان، به فارسی روان و با تنوع در سطح دشواری باشند.');
+    L.push('۳. جایگاه گزینه صحیح بین الف تا د به‌صورت متعادل پخش شود.');
+    L.push('۴. برای هر سوال یک «پاسخ تشریحی» کوتاه (۲ تا ۴ جمله) بنویس که توضیح دهد چرا گزینه صحیح درست است و در صورت امکان چرا گزینه‌های دیگر نادرست‌اند، طوری که دانش‌آموزی که اشتباه جواب داده از آن یاد بگیرد.');
+    L.push('۵. در متن گزینه‌ها پیشوند «الف) ب) ج) د)» ننویس.');
+    L.push('۶. سوالاتی که نیاز به تصویر دارند طراحی نکن و فرمول‌ها را به‌صورت متن ساده بنویس.');
+    L.push('۷. خروجی را فقط و فقط به‌صورت یک آرایه JSON معتبر و داخل یک بلوک کد بده؛ بدون هیچ توضیح اضافه قبل یا بعد از آن. ساختار دقیق:');
+    L.push('[');
+    L.push('  {"question": "متن سوال", "options": ["گزینه اول", "گزینه دوم", "گزینه سوم", "گزینه چهارم"], "correct": 2, "explanation": "پاسخ تشریحی"}');
+    L.push(']');
+    L.push('مقدار correct یک عدد از ۱ تا ۴ است (۱ = الف، ۲ = ب، ۳ = ج، ۴ = د).');
+    const ta = document.getElementById('aiPrompt');
+    ta.value = L.join('\n');
+    ta.style.display = 'block';
+    document.getElementById('copyPromptBtn').style.display = 'inline-block';
+    ta.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function copyAiPrompt(){
+    const ta = document.getElementById('aiPrompt');
+    if(!ta.value){ generateAiPrompt(); }
+    const done = function(){ aiMessage('ok', 'پرامپت کپی شد.'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand('copy'); done(); });
+    } else {
+        ta.select(); document.execCommand('copy'); done();
+    }
+}
+
+function aiMessage(type, text){
+    const el = document.getElementById('aiMsg');
+    el.className = 'ai-msg ' + type;
+    el.textContent = text;
+}
+
+function normDigits(str){
+    return String(str).replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+                      .replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+}
+
+function parseCorrectValue(c){
+    if(c === null || c === undefined) return null;
+    let v = normDigits(c).trim().toLowerCase();
+    v = v.replace(/[)\.\-:）\s]/g, '');
+    if(/^[1-4]$/.test(v)) return parseInt(v, 10) - 1;
+    const map = { 'الف':0, 'ا':0, 'ب':1, 'ج':2, 'د':3, 'a':0, 'b':1, 'c':2, 'd':3 };
+    if(map[v] !== undefined) return map[v];
+    return null;
+}
+
+function oneLine(x){
+    return String(x === null || x === undefined ? '' : x).replace(/\s*\n\s*/g, ' ').trim();
+}
+
+function importAiResponse(){
+    const raw = document.getElementById('aiResponse').value.trim();
+    if(!raw){ aiMessage('bad', 'ابتدا پاسخ هوش مصنوعی را در کادر پیست کنید.'); return; }
+    const a = raw.indexOf('['), b = raw.lastIndexOf(']');
+    if(a < 0 || b <= a){ aiMessage('bad', 'آرایه JSON در متن پیدا نشد. مطمئن شوید پاسخ را کامل کپی کرده‌اید.'); return; }
+    const jsonText = raw.slice(a, b + 1);
+    let data;
+    try { data = JSON.parse(jsonText); }
+    catch(e1){
+        try {
+            data = JSON.parse(jsonText.replace(/[“”]/g, '"').replace(/,\s*([\]}])/g, '$1'));
+        } catch(e2){
+            aiMessage('bad', 'ساختار پاسخ معتبر نیست. از هوش مصنوعی بخواهید «فقط JSON معتبر» بدهد و دوباره پیست کنید.');
+            return;
+        }
+    }
+    if(!Array.isArray(data) || data.length === 0){ aiMessage('bad', 'هیچ سوالی در پاسخ پیدا نشد.'); return; }
+    if(data.length > 100){ aiMessage('bad', 'حداکثر ۱۰۰ سوال پشتیبانی می‌شود.'); return; }
+
+    const optLabelRe = /^(الف|ب|ج|د)\s*[)\.\-:）]\s*/;
+    const labels = ['الف','ب','ج','د'];
+    const n = data.length;
+    const defaultScore = Math.round((state.totalScore / n) * 100) / 100;
+    const items = [];
+    let noCorrect = 0, noExpl = 0;
+
+    for(let i = 0; i < n; i++){
+        const it = data[i] || {};
+        const question = oneLine(it.question);
+        const opts = Array.isArray(it.options) ? it.options.slice(0, 4).map(function(o){ return oneLine(o).replace(optLabelRe, '').trim(); }) : [];
+        if(!question || opts.length < 4 || opts.some(function(o){ return !o; })){
+            aiMessage('bad', 'سوال شماره ' + toFa(i + 1) + ' کامل نیست (متن سوال و دقیقاً ۴ گزینه لازم است). پاسخ را اصلاح یا دوباره از هوش مصنوعی بگیرید.');
+            return;
+        }
+        let ci = parseCorrectValue(it.correct !== undefined ? it.correct : (it.answer !== undefined ? it.answer : it.correctIndex));
+        if(ci === null){ noCorrect++; }
+        const explanation = oneLine(it.explanation !== undefined ? it.explanation : (it.analysis !== undefined ? it.analysis : ''));
+        if(!explanation){ noExpl++; }
+        items.push({
+            raw: question + '\n' + opts.map(function(o, oi){ return labels[oi] + ') ' + o; }).join('\n'),
+            question: question,
+            options: opts,
+            correctIndex: ci,
+            explanation: explanation,
+            score: defaultScore,
+            image: null
+        });
+    }
+
+    state.count = n;
+    document.getElementById('f_count').value = n;
+    state.questions = items;
+    buildQuestionInputs();
+
+    let msg = toFa(n) + ' سوال درج شد.';
+    if(noCorrect) msg += ' برای ' + toFa(noCorrect) + ' سوال گزینه صحیح شناسایی نشد؛ در مرحله بعد انتخاب کنید.';
+    if(noExpl) msg += ' ' + toFa(noExpl) + ' سوال پاسخ تشریحی ندارد.';
+    aiMessage('ok', msg);
+    setTimeout(closeAiPage, noCorrect || noExpl ? 2600 : 1100);
+    document.getElementById('questionsContainer').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 // ---------- STEP 2 -> 3 ----------
@@ -376,7 +664,9 @@ function goStep3(){
             question: p.question,
             options: p.options,
             correctIndex: (prev && prev.correctIndex !== undefined && prev.question === p.question) ? prev.correctIndex : null,
-            score: (prev && prev.question === p.question) ? prev.score : defaultScore
+            score: (prev && prev.question === p.question) ? prev.score : defaultScore,
+            image: (prev && prev.question === p.question && prev.image) ? prev.image : null,
+            explanation: (prev && prev.question === p.question && prev.explanation) ? prev.explanation : ''
         };
     });
 
@@ -405,13 +695,70 @@ function renderPreview(){
         card.innerHTML =
             '<div class="qnum">سوال ' + toFa(qi+1) + ' از ' + toFa(state.count) + '</div>' +
             '<div class="qtext">' + escapeHtml(q.question) + '</div>' +
+            '<div class="img-box" id="imgbox_' + qi + '">' + imgBoxHtml(q, qi) + '</div>' +
             '<div>' + optsHtml + '</div>' +
-            '<div class="score-row"><label>بارم این سوال:</label><input type="number" min="0" step="0.25" value="' + q.score + '" onchange="setScore(' + qi + ', this.value)"></div>';
+            '<div class="score-row"><label>بارم این سوال:</label><input type="number" min="0" step="0.25" value="' + q.score + '" onchange="setScore(' + qi + ', this.value)"></div>' +
+            '<div class="expl-input"><label>پاسخ تشریحی (اختیاری؛ هنگام پاسخ اشتباه دانش‌آموز نمایش داده می‌شود):</label><textarea oninput="setExplanation(' + qi + ', this.value)">' + escapeHtml(q.explanation || '') + '</textarea></div>';
 
         container.appendChild(card);
     });
 
     updateScoreWarn();
+}
+
+function imgBoxHtml(q, qi){
+    let h = '';
+    if(q.image){
+        h += '<img class="img-thumb" src="' + q.image + '" alt="">';
+        h += '<div class="img-actions">' +
+             '<button type="button" class="img-btn" onclick="pickImage(' + qi + ')">🖼 تغییر عکس</button>' +
+             '<button type="button" class="img-btn del" onclick="removeImage(' + qi + ')">🗑 حذف عکس</button></div>';
+    } else {
+        h += '<div class="img-actions"><button type="button" class="img-btn" onclick="pickImage(' + qi + ')">🖼 افزودن عکس به این سوال (اختیاری)</button></div>';
+    }
+    return h;
+}
+function refreshImgBox(qi){
+    document.getElementById('imgbox_' + qi).innerHTML = imgBoxHtml(state.questions[qi], qi);
+}
+function pickImage(qi){
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    inp.onchange = function(){
+        const file = inp.files && inp.files[0];
+        if(!file) return;
+        if(file.type.indexOf('image/') !== 0){ showError('لطفاً فقط فایل عکس انتخاب کنید.'); return; }
+        const reader = new FileReader();
+        reader.onload = function(e){
+            const img = new Image();
+            img.onload = function(){
+                // کاهش حجم: حداکثر عرض/ارتفاع ۱۰۰۰ پیکسل و فشرده‌سازی JPEG
+                const MAX = 1000;
+                let w = img.width, h = img.height;
+                if(w > MAX || h > MAX){
+                    const r = Math.min(MAX / w, MAX / h);
+                    w = Math.round(w * r); h = Math.round(h * r);
+                }
+                const c = document.createElement('canvas');
+                c.width = w; c.height = h;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                state.questions[qi].image = c.toDataURL('image/jpeg', 0.8);
+                refreshImgBox(qi);
+            };
+            img.onerror = function(){ showError('خواندن این عکس ممکن نشد. عکس دیگری را امتحان کنید.'); };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    };
+    inp.click();
+}
+function removeImage(qi){
+    state.questions[qi].image = null;
+    refreshImgBox(qi);
 }
 
 function markCorrect(qi, oi){
@@ -423,6 +770,10 @@ function markCorrect(qi, oi){
 function setScore(qi, val){
     state.questions[qi].score = parseFloat(val) || 0;
     updateScoreWarn();
+}
+
+function setExplanation(qi, val){
+    state.questions[qi].explanation = val.trim();
 }
 
 function updateScoreWarn(){
@@ -453,10 +804,84 @@ function goStep4(){
         '<div><b>طراح:</b> ' + escapeHtml(state.designer) + '</div>' +
         '<div><b>تعداد سوالات:</b> ' + toFa(state.count) + '</div>' +
         '<div><b>مجموع بارم:</b> ' + totalPoints + '</div>' +
+        '<div><b>تعداد سوالات دارای پاسخ تشریحی:</b> ' + toFa(state.questions.filter(q => q.explanation).length) + '</div>' +
+        '<div><b>تعداد سوالات دارای عکس:</b> ' + toFa(state.questions.filter(q => q.image).length) + '</div>' +
         '<div><b>مدت زمان:</b> ' + toFa(state.duration) + ' دقیقه</div>' +
         '<div><b>دفعات مجاز شرکت:</b> ' + (state.attempts==='once' ? 'فقط یک بار' : 'چند بار') + '</div>' +
-        '<div><b>نمایش درست/نادرست:</b> ' + (state.showCorrect==='yes' ? 'نمایش داده می‌شود' : 'نمایش داده نمی‌شود') + '</div>';
+        '<div><b>نمایش درست/نادرست:</b> ' + (state.showCorrect==='yes' ? 'نمایش داده می‌شود' : 'نمایش داده نمی‌شود') + '</div>' +
+        '<div><b>نمایش کارنامه به دانش‌آموز:</b> ' + (state.reportOn ? 'فعال — رمز: <span dir="ltr" style="font-weight:bold;">' + escapeHtml(state.reportPass) + '</span>' : 'غیرفعال') + '</div>';
     goStep(4);
+}
+
+// ---------- REPORT CARD HELPERS ----------
+function normPw(s){
+    var p = '۰۱۲۳۴۵۶۷۸۹', a = '٠١٢٣٤٥٦٧٨٩';
+    return String(s === null || s === undefined ? '' : s).replace(/[۰-۹٠-٩]/g, function(d){
+        var i = p.indexOf(d);
+        return String(i >= 0 ? i : a.indexOf(d));
+    }).replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim().toLowerCase();
+}
+
+function sha256hex(str){
+    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var ror = function(x, n){ return (x >>> n) | (x << (32 - n)); };
+    var utf8 = unescape(encodeURIComponent(str));
+    var bytes = [], i, t;
+    for(i = 0; i < utf8.length; i++){ bytes.push(utf8.charCodeAt(i)); }
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while(bytes.length % 64 !== 56){ bytes.push(0); }
+    var hi = Math.floor(bitLen / 4294967296), lo = bitLen >>> 0;
+    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+               (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    for(var off = 0; off < bytes.length; off += 64){
+        var w = new Array(64);
+        for(t = 0; t < 16; t++){
+            w[t] = (bytes[off + 4*t] << 24) | (bytes[off + 4*t + 1] << 16) | (bytes[off + 4*t + 2] << 8) | bytes[off + 4*t + 3];
+        }
+        for(t = 16; t < 64; t++){
+            var s0 = ror(w[t-15], 7) ^ ror(w[t-15], 18) ^ (w[t-15] >>> 3);
+            var s1 = ror(w[t-2], 17) ^ ror(w[t-2], 19) ^ (w[t-2] >>> 10);
+            w[t] = (w[t-16] + s0 + w[t-7] + s1) | 0;
+        }
+        var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+        for(t = 0; t < 64; t++){
+            var S1 = ror(e, 6) ^ ror(e, 11) ^ ror(e, 25);
+            var ch = (e & f) ^ (~e & g);
+            var t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+            var S0 = ror(a, 2) ^ ror(a, 13) ^ ror(a, 22);
+            var maj = (a & b) ^ (a & c) ^ (b & c);
+            var t2 = (S0 + maj) | 0;
+            h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+        H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = '';
+    for(i = 0; i < 8; i++){ out += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8); }
+    return out;
+}
+
+function randomToken(len){
+    var chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+    var buf = new Uint32Array(len), out = '', i;
+    if(window.crypto && window.crypto.getRandomValues){ window.crypto.getRandomValues(buf); }
+    else { for(i = 0; i < len; i++){ buf[i] = Math.floor(Math.random() * 4294967296); } }
+    for(i = 0; i < len; i++){ out += chars.charAt(buf[i] % chars.length); }
+    return out;
+}
+
+function selectReport(val){
+    state.reportOn = (val === 'on');
+    document.querySelectorAll('.toggle-group')[2].querySelectorAll('.toggle-btn').forEach(function(b){
+        b.classList.toggle('selected', b.dataset.val === val);
+    });
+    document.getElementById('reportBox').style.display = state.reportOn ? 'block' : 'none';
+    if(state.reportOn){ document.getElementById('f_reportPass').focus(); }
+}
+function genReportPass(){
+    document.getElementById('f_reportPass').value = randomToken(6);
 }
 
 // ---------- BUILD & DOWNLOAD EXAM ----------
@@ -466,24 +891,29 @@ function buildExamHTML(){
         question: q.question,
         options: q.options,
         correctIndex: q.correctIndex,
-        score: q.score
+        score: q.score,
+        explanation: q.explanation || '',
+        image: q.image || null
     }));
     const totalPoints = Math.round(qData.reduce((a,q)=>a+(q.score||0),0) * 100) / 100;
     const showCorrect = state.showCorrect === 'yes';
     const onceOnly = state.attempts === 'once';
+    const reportOn = !!state.reportOn && normPw(state.reportPass).length >= 4;
+    const reportSalt = reportOn ? randomToken(16) : '';
+    const reportHash = reportOn ? sha256hex(reportSalt + ':' + normPw(state.reportPass)) : '';
 
     const attemptsWarningText = onceOnly
         ? 'هر دانش‌آموز فقط یک بار می‌تواند در این آزمون شرکت کند. از هر دستگاه نیز فقط یک بار می‌توان آزمون داد.'
         : 'این آزمون را می‌توانید بیش از یک بار انجام دهید.';
 
     const html = [];
-    html.push('<meta name=\'viewport\' content=\'width=device-width, initial-scale=1\'/><!DOCTYPE html>');
+    html.push('<!DOCTYPE html>');
     html.push('<html lang="fa" dir="rtl"><head><meta charset="UTF-8">');
     html.push('<meta name="viewport" content="width=device-width, initial-scale=1.0">');
     html.push('<title>' + escapeHtml(state.topic) + '</title>');
     html.push('<style>');
     html.push('*{margin:0;padding:0;box-sizing:border-box;}');
-    html.push('body{font-family:\'Segoe UI\',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;}');
+    html.push('body{font-family:\'Segoe UI\',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:20px;}');
     html.push('.container{background:rgba(255,255,255,.95);border-radius:30px;padding:30px;max-width:800px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5);}');
     html.push('.logo-badge{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#e94560,#0f3460);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px;box-shadow:0 6px 18px rgba(233,69,96,.4);}');
     html.push('.login-page{text-align:center;}');
@@ -514,6 +944,10 @@ function buildExamHTML(){
     html.push('.question-card{background:#fff;border-radius:20px;padding:25px;box-shadow:0 5px 20px rgba(0,0,0,.08);margin-bottom:20px;border:1px solid #eee;}');
     html.push('.question-card .q-number{display:inline-block;background:linear-gradient(135deg,#e94560,#0f3460);color:#fff;padding:5px 15px;border-radius:20px;font-size:14px;margin-bottom:15px;}');
     html.push('.question-card .q-text{font-size:18px;font-weight:600;color:#1a1a2e;margin-bottom:20px;line-height:1.7;}');
+    html.push('.q-image{display:block;max-width:100%;max-height:340px;margin:0 auto 20px;border-radius:12px;border:1px solid #eee;}');
+    html.push('.explain-box{margin-top:16px;background:#fff8e1;border:2px solid #ffca28;border-radius:12px;padding:14px 16px;text-align:right;}');
+    html.push('.explain-title{font-weight:bold;color:#b71c1c;font-size:15px;margin-bottom:6px;}');
+    html.push('.explain-text{color:#4e3b00;font-size:14.5px;line-height:2;}');
     html.push('.options{display:grid;gap:12px;}');
     html.push('.option{display:flex;align-items:center;padding:12px 18px;border:2px solid #e0e0e0;border-radius:12px;cursor:pointer;font-size:16px;background:#fafafa;}');
     html.push('.option:hover{border-color:#0f3460;background:#e8eaf6;}');
@@ -539,6 +973,69 @@ function buildExamHTML(){
     html.push('.btn-restart{padding:14px 40px;background:linear-gradient(135deg,#e94560,#0f3460);color:#fff;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;}');
     html.push('.footer-note{text-align:center;margin-top:20px;color:#666;font-size:12.5px;border-top:1px solid #eee;padding-top:15px;}');
     html.push('@media (max-width:600px){.container{padding:15px;}.exam-header{flex-direction:column;text-align:center;}.question-card .q-text{font-size:16px;}.option{font-size:14px;padding:10px 12px;}}');
+    const REPORT_CSS = `
+.link-report{width:100%;margin-top:12px;padding:12px;background:#fff;color:#0f3460;border:2px dashed #0f3460;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit;}
+.link-report:hover{background:#e8eaf6;}
+.btn-report{padding:14px 40px;background:linear-gradient(135deg,#0f3460,#1a1a2e);color:#fff;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-bottom:12px;width:100%;max-width:340px;font-family:inherit;}
+.btn-report:hover{transform:translateY(-2px);}
+.gate-page,.report-page{display:none;}
+.gate-page{text-align:center;}
+.gate-page h2{color:#1a1a2e;margin-bottom:8px;}
+.gate-hint{font-size:14px;color:#555;line-height:1.9;margin-bottom:10px;}
+.show-pass{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#555;margin:4px 0 6px;cursor:pointer;}
+.show-pass input{width:auto;margin:0;}
+.btn-secondary{background:#eee!important;color:#333!important;}
+.rp-top{text-align:center;margin-bottom:14px;}
+.rp-top h2{color:#1a1a2e;font-size:22px;margin-bottom:4px;}
+.rp-sub{color:#0f3460;font-size:14.5px;font-weight:600;}
+.rp-student{background:linear-gradient(135deg,#fce4ec,#e8eaf6);border-right:5px solid #e94560;border-radius:14px;padding:12px 16px;font-size:14px;line-height:2;color:#333;margin-bottom:14px;}
+.rp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.rp-stat{background:#fff;border:1px solid #eee;border-radius:14px;padding:12px 6px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.05);}
+.rp-stat b{display:block;font-size:20px;color:#1a1a2e;margin-bottom:2px;}
+.rp-stat span{font-size:12.5px;color:#777;}
+.rp-stat.s-main b{color:#e94560;font-size:22px;}
+.rp-stat.s-ok b{color:#2e7d32;}
+.rp-stat.s-bad b{color:#c62828;}
+.rp-stat.s-blank b{color:#b8860b;}
+.rp-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.rp-chip{padding:8px 14px;border-radius:20px;border:2px solid #ddd;background:#fff;color:#555;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;}
+.rp-chip.active{border-color:#0f3460;background:#0f3460;color:#fff;}
+.rp-card{background:#fff;border:1px solid #eee;border-right:6px solid #ddd;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 3px 12px rgba(0,0,0,.05);}
+.rp-card.rp-correct{border-right-color:#2e7d32;}
+.rp-card.rp-wrong{border-right-color:#c62828;}
+.rp-card.rp-blank{border-right-color:#ffc107;}
+.rp-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.rp-qnum{background:linear-gradient(135deg,#e94560,#0f3460);color:#fff;padding:4px 14px;border-radius:20px;font-size:13px;}
+.rp-status{padding:4px 12px;border-radius:20px;font-size:12.5px;font-weight:bold;}
+.rp-st-correct{background:#e8f5e9;color:#1b5e20;}
+.rp-st-wrong{background:#ffebee;color:#b71c1c;}
+.rp-st-blank{background:#fff3cd;color:#856404;}
+.rp-pts{margin-right:auto;font-size:12.5px;color:#666;font-weight:bold;}
+.rp-qtext{font-size:16px;font-weight:600;color:#1a1a2e;line-height:1.8;margin-bottom:12px;}
+.rp-opts{display:grid;gap:8px;}
+.rp-opt{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 14px;border:2px solid #e8e8e8;border-radius:10px;background:#fafafa;font-size:14.5px;}
+.rp-olabel{font-weight:bold;}
+.rp-opt.rp-o-correct{border-color:#2e7d32;background:#e8f5e9;}
+.rp-opt.rp-o-wrong{border-color:#c62828;background:#ffebee;}
+.rp-otag{margin-right:auto;font-size:12px;font-weight:bold;padding:2px 10px;border-radius:12px;background:#fff;}
+.rp-o-correct .rp-otag{color:#1b5e20;}
+.rp-o-wrong .rp-otag{color:#b71c1c;}
+.rp-note{margin-top:10px;font-size:13.5px;color:#856404;background:#fff8e1;border-radius:10px;padding:8px 12px;font-weight:bold;}
+.rp-expl{margin-top:12px;background:#f1f6ff;border:2px solid #90caf9;border-radius:12px;padding:12px 14px;}
+.rp-expl-title{font-weight:bold;color:#0d47a1;font-size:14.5px;margin-bottom:4px;}
+.rp-expl-text{color:#1c2b4a;font-size:14.5px;line-height:2;}
+.rp-empty{text-align:center;color:#777;padding:20px;font-size:14px;}
+.rp-actions{margin-top:10px;}
+@media (max-width:600px){.rp-stats{grid-template-columns:repeat(2,1fr);}}
+@media print{
+body{background:#fff!important;padding:0!important;display:block!important;}
+.container{box-shadow:none!important;background:#fff!important;max-width:100%!important;padding:0!important;border-radius:0!important;}
+.no-print{display:none!important;}
+.rp-card,.rp-stat{break-inside:avoid;}
+#loginPage,#examPage,#resultPage,#gatePage{display:none!important;}
+}
+`;
+    if(reportOn){ html.push(REPORT_CSS); }
     html.push('</style></head><body>');
     html.push('<div class="container" id="app">');
 
@@ -557,16 +1054,17 @@ function buildExamHTML(){
     html.push('<input type="text" id="lastName" placeholder="نام خانوادگی" autocomplete="off">');
     html.push('<input type="text" id="classNumber" placeholder="شماره کلاس" autocomplete="off">');
     html.push('<button class="btn" onclick="startExam()">🚀 شروع آزمون</button>');
+    if(reportOn){ html.push('<button type="button" class="link-report" onclick="openGate(\'lookup\')">📄 مشاهده کارنامه (برای کسانی که آزمون داده‌اند)</button>'); }
     html.push('</div>');
 
     // exam page
     html.push('<div id="examPage" class="exam-page">');
     html.push('<div class="exam-header"><div class="student-info">👤 <span id="studentNameDisplay"></span> | 📋 کلاس: <span id="studentClassDisplay"></span></div><div class="timer" id="timerDisplay"></div></div>');
     html.push('<div class="progress-bar" id="progressBar"></div>');
-    html.push('<div class="question-card" id="questionCard"><div class="q-number" id="qNumber"></div><div class="q-text" id="qText"></div><div class="options" id="optionsContainer"></div></div>');
+    html.push('<div class="question-card" id="questionCard"><div class="q-number" id="qNumber"></div><div class="q-text" id="qText"></div><img id="qImage" class="q-image" style="display:none" alt=""><div class="options" id="optionsContainer"></div><div class="explain-box" id="explainBox" style="display:none"></div></div>');
     html.push('<div class="nav-buttons"><button class="btn-prev" onclick="prevQuestion()">⬅ قبلی</button><button class="btn-next" onclick="nextQuestion()">بعدی ➡</button></div>');
     html.push('<button class="btn-submit" id="submitBtn" onclick="submitExam()" style="display:none;margin-top:15px;">✅ پایان آزمون و مشاهده نتیجه</button>');
-    html.push('<div class="footer-note">آزمون‌ساز، کاری از گروه علوم تجربی استان آذربایجان شرقی — طراح: سما بنا آذرپناه، دبیر علوم تجربی ناحیه ۳ تبریز</div>');
+    html.push('<div class="footer-note">آزمون‌ساز، کاری از گروه علوم تجربی استان آذربایجان شرقی — <a href="https://azarsam936-svg.github.io/quiz-maker/" target="_blank" rel="noopener" style="color:inherit;font-weight:bold;text-decoration:underline;">quiz-maker</a></div>');
     html.push('</div>');
 
     // result page
@@ -580,9 +1078,48 @@ function buildExamHTML(){
     html.push('<div class="detail">⏱ زمان سپری‌شده: <strong id="timeSpent">۰ دقیقه</strong></div>');
     html.push('<div class="message" id="messageText"></div>');
     html.push('</div>');
+    if(reportOn){ html.push('<button class="btn-report" onclick="openGate(\'result\')">📄 مشاهده کارنامه</button><br>'); }
     html.push('<button class="btn-restart" onclick="resetExam()">🔄 بازگشت به صفحه ورود</button>');
-    html.push('<div class="footer-note">آزمون‌ساز، کاری از گروه علوم تجربی استان آذربایجان شرقی — طراح: سما بنا آذرپناه، دبیر علوم تجربی ناحیه ۳ تبریز</div>');
+    html.push('<div class="footer-note">آزمون‌ساز، کاری از گروه علوم تجربی استان آذربایجان شرقی — <a href="https://azarsam936-svg.github.io/quiz-maker/" target="_blank" rel="noopener" style="color:inherit;font-weight:bold;text-decoration:underline;">quiz-maker</a></div>');
     html.push('</div>');
+
+    if(reportOn){
+        html.push(`
+<div id="gatePage" class="gate-page">
+<div class="logo-badge">🔐</div>
+<h2>مشاهده کارنامه</h2>
+<p class="gate-hint" id="gateHint"></p>
+<div id="gateError" class="error-msg"></div>
+<div id="gateIdent" style="display:none;">
+<input type="text" id="g_first" placeholder="نام" autocomplete="off">
+<input type="text" id="g_last" placeholder="نام خانوادگی" autocomplete="off">
+<input type="text" id="g_class" placeholder="شماره کلاس" autocomplete="off">
+</div>
+<input type="password" id="g_pass" placeholder="رمز کارنامه" autocomplete="off">
+<label class="show-pass"><input type="checkbox" onchange="togglePw(this)"> نمایش رمز</label>
+<button class="btn" onclick="submitGate()">🔓 نمایش کارنامه</button>
+<button class="btn btn-secondary" onclick="gateBack()">⬅ بازگشت</button>
+</div>
+
+<div id="reportPage" class="report-page">
+<div class="rp-top">
+<div class="logo-badge">📄</div>
+<h2>کارنامه آزمون</h2>
+<div class="rp-sub">` + escapeHtml(state.topic) + ' — ' + escapeHtml(state.lesson) + `</div>
+</div>
+<div class="rp-student" id="rpStudent"></div>
+<div class="rp-stats" id="rpStats"></div>
+<div class="rp-filters no-print" id="rpFilters"></div>
+<div id="rpList"></div>
+<div class="rp-empty" id="rpEmpty" style="display:none;">موردی برای نمایش وجود ندارد.</div>
+<div class="rp-actions no-print">
+<button class="btn" onclick="window.print()">🖨 چاپ / ذخیره به‌صورت PDF</button>
+<button class="btn btn-secondary" onclick="reportBack()">⬅ بازگشت</button>
+</div>
+<div class="footer-note">آزمون‌ساز، کاری از گروه علوم تجربی استان آذربایجان شرقی</div>
+</div>
+`);
+    }
 
     html.push('</div>'); // container
 
@@ -590,6 +1127,8 @@ function buildExamHTML(){
     html.push('<script>');
     html.push('var QUESTIONS = ' + JSON.stringify(qData) + ';');
     html.push('var OPT_LABELS = ' + JSON.stringify(labels) + ';');
+    html.push('var EXAM_ID = ' + JSON.stringify(EXAM_ID) + ';');
+    html.push('var KP = "qz_" + EXAM_ID + "_";');
     html.push('var TOTAL_POINTS = ' + totalPoints + ';');
     html.push('var DURATION_SEC = ' + (state.duration * 60) + ';');
     html.push('var SHOW_CORRECT = ' + showCorrect + ';');
@@ -602,8 +1141,10 @@ function buildExamHTML(){
     html.push('var startTime = null;');
     html.push('var studentFullName = "";');
     html.push('var studentClass = "";');
+    html.push('var studentFirst = "";');
+    html.push('var studentLast = "";');
 
-    html.push('function getDeviceId(){var d=localStorage.getItem("qz_device_id");if(!d){d="dev_"+Date.now()+"_"+Math.random().toString(36).substr(2,9);localStorage.setItem("qz_device_id",d);}return d;}');
+    html.push('function getDeviceId(){var d=localStorage.getItem(KP+"device_id");if(!d){d="dev_"+Date.now()+"_"+Math.random().toString(36).substr(2,9);localStorage.setItem(KP+"device_id",d);}return d;}');
 
     html.push('function showError(msg){var el=document.getElementById("errorMsg");el.textContent=msg;el.style.display="block";setTimeout(function(){el.style.display="none";},5000);}');
 
@@ -614,14 +1155,15 @@ function buildExamHTML(){
     html.push('  if(!firstName||!lastName||!classNumber){showError("لطفاً نام، نام خانوادگی و شماره کلاس خود را وارد کنید.");return;}');
     html.push('  var studentKey=firstName+"_"+lastName+"_"+classNumber;');
     html.push('  if(ONCE_ONLY){');
-    html.push('    var completed=JSON.parse(localStorage.getItem("qz_completed_students")||"[]");');
+    html.push('    var completed=JSON.parse(localStorage.getItem(KP+"completed_students")||"[]");');
     html.push('    if(completed.indexOf(studentKey)!==-1){showError("⚠️ این دانش‌آموز قبلاً در این آزمون شرکت کرده است.");return;}');
-    html.push('    var deviceUsed=localStorage.getItem("qz_device_used");');
+    html.push('    var deviceUsed=localStorage.getItem(KP+"device_used");');
     html.push('    if(deviceUsed){showError("📱 از این دستگاه قبلاً برای شرکت در آزمون استفاده شده است.");return;}');
-    html.push('    localStorage.setItem("qz_student_key",studentKey);');
-    html.push('    localStorage.setItem("qz_device_used","yes");');
+    html.push('    localStorage.setItem(KP+"student_key",studentKey);');
+    html.push('    localStorage.setItem(KP+"device_used","yes");');
     html.push('  }');
     html.push('  studentFullName=firstName+" "+lastName;');
+    html.push('  studentFirst=firstName;studentLast=lastName;');
     html.push('  studentClass=classNumber;');
     html.push('  document.getElementById("loginPage").style.display="none";');
     html.push('  document.getElementById("examPage").style.display="block";');
@@ -654,6 +1196,8 @@ function buildExamHTML(){
     html.push('  var q=QUESTIONS[currentQuestionIndex];');
     html.push('  document.getElementById("qNumber").textContent="سوال "+(currentQuestionIndex+1)+" از "+QUESTIONS.length;');
     html.push('  document.getElementById("qText").textContent=q.question;');
+    html.push('  var qi=document.getElementById("qImage");');
+    html.push('  if(q.image){qi.src=q.image;qi.style.display="block";}else{qi.style.display="none";qi.removeAttribute("src");}');
     html.push('  var container=document.getElementById("optionsContainer");');
     html.push('  container.innerHTML="";');
     html.push('  var userAnswer=userAnswers[currentQuestionIndex];');
@@ -667,11 +1211,20 @@ function buildExamHTML(){
     html.push('        else if(idx===userAnswer){div.classList.add("wrong");}');
     html.push('      } else if(idx===userAnswer){div.classList.add("selected-neutral");}');
     html.push('    }');
-    html.push('    div.innerHTML="<span class=\\"label\\">"+OPT_LABELS[idx]+")</span> "+opt;');
+    html.push('    var lb=document.createElement("span");lb.className="label";lb.textContent=OPT_LABELS[idx]+")";');
+    html.push('    div.appendChild(lb);div.appendChild(document.createTextNode(" "+opt));');
     html.push('    div.dataset.idx=idx;');
     html.push('    if(userAnswer===undefined){div.onclick=function(){selectOption(this);};}');
     html.push('    container.appendChild(div);');
     html.push('  });');
+    html.push('  var eb=document.getElementById("explainBox");');
+    html.push('  if(SHOW_CORRECT&&userAnswer!==undefined&&userAnswer!==q.correctIndex){');
+    html.push('    eb.innerHTML="";');
+    html.push('    var et=document.createElement("div");et.className="explain-title";et.textContent="❌ پاسخ شما نادرست بود. پاسخ صحیح: گزینه "+OPT_LABELS[q.correctIndex];');
+    html.push('    eb.appendChild(et);');
+    html.push('    if(q.explanation){var ep=document.createElement("div");ep.className="explain-text";ep.textContent=q.explanation;eb.appendChild(ep);}');
+    html.push('    eb.style.display="block";');
+    html.push('  } else {eb.style.display="none";eb.innerHTML="";}');
     html.push('  var submitBtn=document.getElementById("submitBtn");');
     html.push('  var allAnswered=Object.keys(userAnswers).length===QUESTIONS.length;');
     html.push('  submitBtn.style.display=allAnswered?"block":"none";');
@@ -728,16 +1281,17 @@ function buildExamHTML(){
     html.push('  document.getElementById("detailText").textContent=correctCount+" پاسخ درست از "+QUESTIONS.length+" سوال";');
     html.push('  document.getElementById("percentText").textContent=percent.toFixed(1)+"%";');
     html.push('  document.getElementById("timeSpent").textContent=elapsedMinutes+" دقیقه";');
+    html.push('  if(typeof onExamFinished==="function"){onExamFinished(earned,correctCount,percent);}');
     html.push('  var messageEl=document.getElementById("messageText");');
     html.push('  if(percent>=90){messageEl.textContent="🎉 عالی! تو یک ستاره‌ای! این نتیجه نشان‌دهنده تسلط کامل شماست.";messageEl.className="message excellent";}');
     html.push('  else if(percent>=70){messageEl.textContent="👏 خیلی خوب! تقریباً به تسلط رسیده‌ای. با کمی مرور می‌توانی نمره کامل بگیری.";messageEl.className="message good";}');
     html.push('  else if(percent>=50){messageEl.textContent="👍 خوب است، اما جا برای پیشرفت داری! یک بار دیگر درس را مرور کن.";messageEl.className="message average";}');
     html.push('  else {messageEl.textContent="📚 نیاز به تلاش بیشتر داری! درس را با دقت دوباره بخوان و تلاش کن.";messageEl.className="message poor";}');
     html.push('  if(ONCE_ONLY){');
-    html.push('    var studentKey=localStorage.getItem("qz_student_key");');
+    html.push('    var studentKey=localStorage.getItem(KP+"student_key");');
     html.push('    if(studentKey){');
-    html.push('      var completed=JSON.parse(localStorage.getItem("qz_completed_students")||"[]");');
-    html.push('      if(completed.indexOf(studentKey)===-1){completed.push(studentKey);localStorage.setItem("qz_completed_students",JSON.stringify(completed));}');
+    html.push('      var completed=JSON.parse(localStorage.getItem(KP+"completed_students")||"[]");');
+    html.push('      if(completed.indexOf(studentKey)===-1){completed.push(studentKey);localStorage.setItem(KP+"completed_students",JSON.stringify(completed));}');
     html.push('    }');
     html.push('  }');
     html.push('}');
@@ -753,6 +1307,192 @@ function buildExamHTML(){
     html.push('  document.getElementById("classNumber").value="";');
     html.push('  document.getElementById("errorMsg").style.display="none";');
     html.push('}');
+    const REPORT_JS = String.raw`
+var lastRecord = null;
+var gateMode = "result";
+var ALL_PAGES = ["loginPage","examPage","resultPage","gatePage","reportPage"];
+
+function showPage(id){
+  for(var i=0;i<ALL_PAGES.length;i++){
+    var p=document.getElementById(ALL_PAGES[i]);
+    if(p){p.style.display=(ALL_PAGES[i]===id)?"block":"none";}
+  }
+  window.scrollTo(0,0);
+}
+function keyPart(s){
+  var t=normPw(s);
+  return t.split(String.fromCharCode(8204)).join("").split(" ").join("");
+}
+function repKey(f,l,c){return KP+"report_"+keyPart(f)+"|"+keyPart(l)+"|"+keyPart(c);}
+
+function onExamFinished(earned,correctCount,percent){
+  var rec={first:studentFirst,last:studentLast,cls:studentClass,name:studentFullName,
+    answers:JSON.parse(JSON.stringify(userAnswers)),earned:earned,correct:correctCount,percent:percent,
+    sec:Math.max(0,Math.round((Date.now()-startTime)/1000)),ts:Date.now()};
+  lastRecord=rec;
+  try{localStorage.setItem(repKey(studentFirst,studentLast,studentClass),JSON.stringify(rec));}catch(e){}
+}
+
+function gateError(msg){
+  var el=document.getElementById("gateError");
+  el.textContent=msg;el.style.display="block";
+  clearTimeout(gateError.t);
+  gateError.t=setTimeout(function(){el.style.display="none";},6000);
+}
+function togglePw(cb){document.getElementById("g_pass").type=cb.checked?"text":"password";}
+
+function openGate(mode){
+  gateMode=mode;
+  document.getElementById("gateIdent").style.display=(mode==="lookup")?"block":"none";
+  document.getElementById("gateHint").textContent=(mode==="lookup")
+    ? "نام، نام خانوادگی و شماره کلاسی را که هنگام آزمون وارد کرده‌اید و رمز کارنامه را بنویسید. کارنامه فقط روی همان دستگاه و مرورگری که آزمون را در آن داده‌اید در دسترس است."
+    : "برای مشاهده کارنامه، رمزی را که دبیر اعلام کرده است وارد کنید.";
+  var ids=["g_first","g_last","g_class","g_pass"];
+  for(var i=0;i<ids.length;i++){document.getElementById(ids[i]).value="";}
+  document.getElementById("g_pass").type="password";
+  document.querySelector(".show-pass input").checked=false;
+  document.getElementById("gateError").style.display="none";
+  showPage("gatePage");
+}
+function gateBack(){showPage(gateMode==="lookup"?"loginPage":"resultPage");}
+function reportBack(){showPage(gateMode==="lookup"?"loginPage":"resultPage");}
+
+function submitGate(){
+  var pw=document.getElementById("g_pass").value;
+  var first="",last="",cls="";
+  if(gateMode==="lookup"){
+    first=document.getElementById("g_first").value.trim();
+    last=document.getElementById("g_last").value.trim();
+    cls=document.getElementById("g_class").value.trim();
+    if(!first||!last||!cls){gateError("لطفاً نام، نام خانوادگی و شماره کلاس را وارد کنید.");return;}
+  }
+  if(!normPw(pw)){gateError("رمز کارنامه را وارد کنید.");return;}
+  if(sha256hex(REPORT_SALT+":"+normPw(pw))!==REPORT_HASH){gateError("🔒 رمز کارنامه نادرست است.");return;}
+  var rec=null;
+  if(gateMode==="lookup"){
+    try{var raw=localStorage.getItem(repKey(first,last,cls));if(raw){rec=JSON.parse(raw);}}catch(e){}
+    if(!rec){gateError("برای این مشخصات، آزمونی روی این دستگاه ثبت نشده است. نام و کلاس را دقیقاً مانند زمان آزمون وارد کنید.");return;}
+  } else {
+    rec=lastRecord;
+    if(!rec){gateError("اطلاعات کارنامه در دسترس نیست.");return;}
+  }
+  renderReport(rec);
+  showPage("reportPage");
+}
+
+function mk(tag,cls,txt){
+  var e=document.createElement(tag);
+  if(cls){e.className=cls;}
+  if(txt!==undefined&&txt!==null){e.textContent=txt;}
+  return e;
+}
+function fmtDur(sec){return Math.floor(sec/60)+" دقیقه و "+(sec%60)+" ثانیه";}
+function fmtDate(ts){
+  try{
+    var d=new Date(ts);
+    return d.toLocaleDateString("fa-IR")+" — ساعت "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){return "";}
+}
+function statBox(cls,val,label){
+  var b=mk("div","rp-stat "+cls);
+  b.appendChild(mk("b","",val));
+  b.appendChild(mk("span","",label));
+  return b;
+}
+
+function renderReport(rec){
+  var ans=rec.answers||{};
+  var nCorrect=0,nWrong=0,nBlank=0,earned=0;
+  var list=document.getElementById("rpList");
+  list.innerHTML="";
+  for(var i=0;i<QUESTIONS.length;i++){
+    var q=QUESTIONS[i],a=ans[i],st,label;
+    if(a===undefined||a===null){st="blank";label="⚪ بدون پاسخ";nBlank++;}
+    else if(a===q.correctIndex){st="correct";label="✔ درست";nCorrect++;earned+=q.score;}
+    else{st="wrong";label="✘ نادرست";nWrong++;}
+
+    var card=mk("div","rp-card rp-"+st);
+    card.setAttribute("data-status",st);
+    var head=mk("div","rp-head");
+    head.appendChild(mk("span","rp-qnum","سوال "+(i+1)));
+    head.appendChild(mk("span","rp-status rp-st-"+st,label));
+    head.appendChild(mk("span","rp-pts","نمره: "+(st==="correct"?q.score:0)+" از "+q.score));
+    card.appendChild(head);
+    card.appendChild(mk("div","rp-qtext",q.question));
+    if(q.image){var im=mk("img","q-image");im.src=q.image;im.alt="";card.appendChild(im);}
+
+    var opts=mk("div","rp-opts");
+    for(var j=0;j<q.options.length;j++){
+      var o=mk("div","rp-opt");
+      o.appendChild(mk("span","rp-olabel",OPT_LABELS[j]+")"));
+      o.appendChild(mk("span","rp-otext",q.options[j]));
+      var tag=null;
+      if(j===q.correctIndex){o.classList.add("rp-o-correct");tag=(a===j)?"✔ پاسخ شما (صحیح)":"✔ پاسخ صحیح";}
+      else if(a===j){o.classList.add("rp-o-wrong");tag="✘ پاسخ شما";}
+      if(tag){o.appendChild(mk("span","rp-otag",tag));}
+      opts.appendChild(o);
+    }
+    card.appendChild(opts);
+    if(st==="blank"){card.appendChild(mk("div","rp-note","شما به این سوال پاسخ نداده‌اید."));}
+    if(q.explanation){
+      var ex=mk("div","rp-expl");
+      ex.appendChild(mk("div","rp-expl-title","💡 تحلیل و پاسخ تشریحی"));
+      ex.appendChild(mk("div","rp-expl-text",q.explanation));
+      card.appendChild(ex);
+    }
+    list.appendChild(card);
+  }
+  earned=Math.round(earned*100)/100;
+  var percent=TOTAL_POINTS>0?(earned/TOTAL_POINTS)*100:0;
+
+  var stu=document.getElementById("rpStudent");
+  stu.innerHTML="";
+  stu.appendChild(mk("div","","👤 "+(rec.name||"")+"  |  کلاس: "+(rec.cls||"")));
+  var dt=fmtDate(rec.ts);
+  stu.appendChild(mk("div","","🗓 "+dt+"  |  ⏱ مدت پاسخ‌گویی: "+fmtDur(rec.sec||0)));
+
+  var stats=document.getElementById("rpStats");
+  stats.innerHTML="";
+  stats.appendChild(statBox("s-main",earned+" از "+TOTAL_POINTS,"نمره"));
+  stats.appendChild(statBox("s-main",percent.toFixed(1)+"%","درصد"));
+  stats.appendChild(statBox("s-ok",String(nCorrect),"پاسخ درست"));
+  stats.appendChild(statBox("s-bad",String(nWrong),"پاسخ نادرست"));
+  stats.appendChild(statBox("s-blank",String(nBlank),"بدون پاسخ"));
+  stats.appendChild(statBox("",String(QUESTIONS.length),"تعداد سوالات"));
+
+  var fl=document.getElementById("rpFilters");
+  fl.innerHTML="";
+  var defs=[["all","همه ("+QUESTIONS.length+")"],["correct","درست ("+nCorrect+")"],["wrong","نادرست ("+nWrong+")"],["blank","بدون پاسخ ("+nBlank+")"]];
+  for(var k=0;k<defs.length;k++){
+    (function(f,t){
+      var b=mk("button","rp-chip"+(f==="all"?" active":""),t);
+      b.type="button";
+      b.onclick=function(){filterReport(f,b);};
+      fl.appendChild(b);
+    })(defs[k][0],defs[k][1]);
+  }
+  document.getElementById("rpEmpty").style.display="none";
+}
+
+function filterReport(f,btn){
+  var cards=document.querySelectorAll("#rpList .rp-card"),shown=0,k;
+  for(k=0;k<cards.length;k++){
+    var ok=(f==="all"||cards[k].getAttribute("data-status")===f);
+    cards[k].style.display=ok?"block":"none";
+    if(ok){shown++;}
+  }
+  var chips=document.querySelectorAll("#rpFilters .rp-chip");
+  for(k=0;k<chips.length;k++){chips[k].classList.toggle("active",chips[k]===btn);}
+  document.getElementById("rpEmpty").style.display=shown?"none":"block";
+}
+`;
+    if(reportOn){
+        html.push('var REPORT_SALT = ' + JSON.stringify(reportSalt) + ';');
+        html.push('var REPORT_HASH = ' + JSON.stringify(reportHash) + ';');
+        html.push(normPw.toString());
+        html.push(sha256hex.toString());
+        html.push(REPORT_JS);
+    }
     html.push('</'+'script>');
     html.push('</body></html>');
 
