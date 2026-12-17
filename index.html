@@ -104,6 +104,15 @@
     .img-btn { padding:8px 16px; border-radius:10px; border:2px dashed #0f3460; background:#f4f6fc; color:#0f3460; font-size:13.5px; font-weight:bold; cursor:pointer; font-family:inherit; }
     .img-btn:hover { background:#e8eaf6; }
     .img-btn.del { border-color:#e94560; color:#e94560; background:#fff5f7; }
+    .preview-card { position:relative; }
+    .q-del { position:absolute; top:12px; left:12px; width:32px; height:32px; border-radius:50%; border:none; background:#fdecee; color:#e53935; font-size:20px; line-height:1; font-weight:bold; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:.2s; font-family:inherit; padding:0; }
+    .q-del:hover { background:#e53935; color:#fff; transform:scale(1.08); }
+    .q-add { width:100%; padding:14px; border:2px dashed #0f3460; border-radius:16px; background:#f4f6fc; color:#0f3460; font-size:15px; font-weight:bold; cursor:pointer; font-family:inherit; transition:.2s; margin-bottom:4px; }
+    .q-add:hover { background:#e8eaf6; border-color:#e94560; color:#e94560; }
+    .q-edit-text { min-height:60px; margin-bottom:12px; }
+    .q-edit-opt { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+    .q-edit-opt input[type=text] { flex:1; padding:10px 12px; }
+    .q-edit-opt input[type=radio] { width:auto; }
     .score-row { display:flex; align-items:center; gap:10px; margin-top:12px; }
     .score-row label { font-size:13.5px; color:#555; font-weight:bold; white-space:nowrap; }
     .score-row input { width:90px; padding:8px 10px; }
@@ -357,6 +366,7 @@
             <h2 class="panel-title">پیش‌نمایش، تعیین پاسخ صحیح و بارم</h2>
             <div class="warn-total" id="scoreWarn"></div>
             <div id="previewContainer" style="margin-top:14px;"></div>
+            <button type="button" class="q-add" onclick="addQuestion()">+ سوال جدید</button>
             <div class="btn-row">
                 <button class="btn secondary" onclick="goStep(2)">⬅ قبلی</button>
                 <button class="btn" onclick="goStep4()">مرحله بعد ➡</button>
@@ -686,15 +696,25 @@ function renderPreview(){
         let optsHtml = '';
         q.options.forEach((opt, oi) => {
             const checked = q.correctIndex === oi ? 'checked' : '';
-            const cls = q.correctIndex === oi ? 'preview-opt correct-selected' : 'preview-opt';
-            optsHtml += '<label class="' + cls + '" id="opt_' + qi + '_' + oi + '">' +
-                '<input type="radio" name="correct_' + qi + '" ' + checked + ' onchange="markCorrect(' + qi + ',' + oi + ')">' +
-                '<span><b>' + labels[oi] + ')</b> ' + escapeHtml(opt) + '</span></label>';
+            if(q.editable){
+                optsHtml += '<div class="q-edit-opt"><input type="radio" name="correct_' + qi + '" ' + checked + ' onchange="markCorrect(' + qi + ',' + oi + ')">' +
+                    '<b>' + labels[oi] + ')</b><input type="text" placeholder="گزینه ' + labels[oi] + '" value="' + escapeHtml(opt).replace(/"/g,'&quot;') + '" oninput="setOption(' + qi + ',' + oi + ', this.value)"></div>';
+            } else {
+                const cls = q.correctIndex === oi ? 'preview-opt correct-selected' : 'preview-opt';
+                optsHtml += '<label class="' + cls + '" id="opt_' + qi + '_' + oi + '">' +
+                    '<input type="radio" name="correct_' + qi + '" ' + checked + ' onchange="markCorrect(' + qi + ',' + oi + ')">' +
+                    '<span><b>' + labels[oi] + ')</b> ' + escapeHtml(opt) + '</span></label>';
+            }
         });
 
+        const qtextHtml = q.editable
+            ? '<textarea class="q-edit-text" placeholder="متن سوال..." oninput="setQuestionText(' + qi + ', this.value)">' + escapeHtml(q.question) + '</textarea>'
+            : '<div class="qtext">' + escapeHtml(q.question) + '</div>';
+
         card.innerHTML =
-            '<div class="qnum">سوال ' + toFa(qi+1) + ' از ' + toFa(state.count) + '</div>' +
-            '<div class="qtext">' + escapeHtml(q.question) + '</div>' +
+            '<button type="button" class="q-del" title="حذف سوال" aria-label="حذف سوال" onclick="removeQuestion(' + qi + ')">×</button>' +
+            '<div class="qnum">سوال ' + toFa(qi+1) + ' از ' + toFa(state.questions.length) + '</div>' +
+            qtextHtml +
             '<div class="img-box" id="imgbox_' + qi + '">' + imgBoxHtml(q, qi) + '</div>' +
             '<div>' + optsHtml + '</div>' +
             '<div class="score-row"><label>بارم این سوال:</label><input type="number" min="0" step="0.25" value="' + q.score + '" onchange="setScore(' + qi + ', this.value)"></div>' +
@@ -761,10 +781,56 @@ function removeImage(qi){
     refreshImgBox(qi);
 }
 
+function syncRaw(q){
+    const L = ['الف','ب','ج','د'];
+    q.raw = q.question + '\n' + q.options.map((o, i) => L[i] + ') ' + o).join('\n');
+}
+function setQuestionText(qi, val){ const q = state.questions[qi]; q.question = val.trim(); syncRaw(q); }
+function setOption(qi, oi, val){ const q = state.questions[qi]; q.options[oi] = val.trim(); syncRaw(q); }
+
+function redistributeScores(){
+    const n = state.questions.length;
+    if(!n) return;
+    const base = Math.round((state.totalScore / n) * 100) / 100;
+    state.questions.forEach(q => { q.score = base; });
+    // اختلاف گرد کردن روی آخرین سوال تا مجموع دقیقاً برابر نمره کل شود
+    state.questions[n-1].score = Math.round((state.totalScore - base * (n-1)) * 100) / 100;
+}
+
+function afterCountChange(){
+    state.count = state.questions.length;
+    const fc = document.getElementById('f_count');
+    if(fc) fc.value = state.count;
+    redistributeScores();
+    renderPreview();
+}
+
+function removeQuestion(qi){
+    if(state.questions.length <= 1){ showError('آزمون باید حداقل یک سوال داشته باشد.'); return; }
+    state.questions.splice(qi, 1);
+    afterCountChange();
+}
+
+function addQuestion(){
+    state.questions.push({
+        raw: '', question: '', options: ['','','',''], correctIndex: null,
+        score: 0, image: null, explanation: '', editable: true
+    });
+    afterCountChange();
+    const cards = document.querySelectorAll('#previewContainer .preview-card');
+    const last = cards[cards.length - 1];
+    if(last){
+        last.scrollIntoView({behavior:'smooth', block:'center'});
+        const ta = last.querySelector('.q-edit-text');
+        if(ta) ta.focus({preventScroll:true});
+    }
+}
+
 function markCorrect(qi, oi){
     state.questions[qi].correctIndex = oi;
     document.querySelectorAll('[id^="opt_' + qi + '_"]').forEach(el => el.classList.remove('correct-selected'));
-    document.getElementById('opt_' + qi + '_' + oi).classList.add('correct-selected');
+    const sel = document.getElementById('opt_' + qi + '_' + oi);
+    if(sel) sel.classList.add('correct-selected');
 }
 
 function setScore(qi, val){
@@ -791,6 +857,11 @@ function updateScoreWarn(){
 
 // ---------- STEP 3 -> 4 ----------
 function goStep4(){
+    const incomplete = state.questions.findIndex(q => !q.question || q.options.some(o => !o));
+    if(incomplete >= 0){
+        showError('سوال ' + toFa(incomplete + 1) + ' کامل نیست؛ متن سوال و هر ۴ گزینه را وارد کنید.');
+        return;
+    }
     const missing = state.questions.some(q => q.correctIndex === null || q.correctIndex === undefined);
     if(missing){
         showError('لطفاً برای همه سوالات، گزینه صحیح را مشخص کنید.');
