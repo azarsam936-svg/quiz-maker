@@ -902,10 +902,6 @@ function buildExamHTML(){
     const reportSalt = reportOn ? randomToken(16) : '';
     const reportHash = reportOn ? sha256hex(reportSalt + ':' + normPw(state.reportPass)) : '';
 
-    const attemptsWarningText = onceOnly
-        ? 'هر دانش‌آموز فقط یک بار می‌تواند در این آزمون شرکت کند. از هر دستگاه نیز فقط یک بار می‌توان آزمون داد.'
-        : 'این آزمون را می‌توانید بیش از یک بار انجام دهید.';
-
     const html = [];
     html.push('<!DOCTYPE html>');
     html.push('<html lang="fa" dir="rtl"><head><meta charset="UTF-8">');
@@ -973,6 +969,57 @@ function buildExamHTML(){
     html.push('.btn-restart{padding:14px 40px;background:linear-gradient(135deg,#e94560,#0f3460);color:#fff;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;}');
     html.push('.footer-note{text-align:center;margin-top:20px;color:#666;font-size:12.5px;border-top:1px solid #eee;padding-top:15px;}');
     html.push('@media (max-width:600px){.container{padding:15px;}.exam-header{flex-direction:column;text-align:center;}.question-card .q-text{font-size:16px;}.option{font-size:14px;padding:10px 12px;}}');
+    html.push('.cheat{color:#d00000;font-size:22px;font-weight:bold;margin-top:12px;}');
+    html.push('#guard{display:none;position:fixed;inset:0;z-index:999;background:rgba(10,10,25,.97);align-items:center;justify-content:center;padding:20px;text-align:center;}');
+    html.push('#guard>div{background:#fff;border-radius:18px;padding:25px;max-width:360px;}#guard p{color:#d00000;font-weight:bold;font-size:18px;line-height:2;margin-bottom:8px;}');
+    html.push('.exam-page{user-select:none;-webkit-user-select:none;}body{overscroll-behavior:none;}');
+    html.push(`
+.hero{background:linear-gradient(145deg,#1a1a2e 0%,#0f3460 100%);color:#fff;border-radius:22px;padding:26px 20px 52px;}
+.bubbles{display:flex;justify-content:center;gap:8px;margin-bottom:18px;}
+.bubbles i{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center;color:#cbd5f5;}
+.bubbles i.on{background:#e94560;border-color:#e94560;color:#fff;box-shadow:0 0 0 4px rgba(233,69,96,.25);}
+.login-page .hero h1{font-size:28px;line-height:1.6;font-weight:800;color:#fff;background:none;-webkit-text-fill-color:#fff;margin:0;overflow-wrap:anywhere;}
+.hero-lesson{font-size:16px;color:#cbd5f5;line-height:1.8;}
+.hero-designer{display:inline-block;margin-top:14px;padding-top:12px;border-top:2px solid #e94560;font-size:13.5px;color:#cbd5f5;}
+.hero-designer b{color:#fff;}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:16px;margin:-30px 14px 18px;padding:12px 4px;box-shadow:0 10px 28px rgba(15,52,96,.18);position:relative;}
+.facts div{display:flex;flex-direction:column-reverse;}
+.facts div+div{border-right:1px solid #e5e7f0;}
+.facts dd{font-size:24px;font-weight:800;color:#0f3460;}
+.facts dt{font-size:12px;color:#666;}
+.exam-desc{font-size:14.5px;line-height:2;color:#444;margin-bottom:14px;}
+.rules{background:#fce4ec;border-right:4px solid #e94560;border-radius:12px;padding:12px 14px;margin-bottom:14px;text-align:right;line-height:1.9;}
+.rules strong{display:block;color:#b3152f;font-size:14.5px;}
+.rules span{font-size:13px;color:#444;}
+`);
+    html.push(`
+.result-page{animation:resIn .5s ease both;}
+@keyframes resIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.res-hero{position:relative;overflow:hidden;background:radial-gradient(420px 220px at 88% -10%,rgba(233,69,96,.38),transparent 70%),radial-gradient(360px 220px at 0% 110%,rgba(94,129,244,.22),transparent 70%),linear-gradient(145deg,#1a1a2e 0%,#0f3460 100%);color:#fff;border-radius:24px;padding:26px 16px 62px;box-shadow:0 14px 34px rgba(15,52,96,.28);}
+.result-page .res-hero h2{color:#fff;font-size:23px;font-weight:800;margin-bottom:10px;}
+.res-hero .detail{display:inline-block;padding:6px 16px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:13.5px;color:#e3e8ff;}
+.res-hero .grade{display:block;width:max-content;margin:16px auto 0;padding:5px 18px;border-radius:20px;background:#e94560;color:#fff;font-size:13.5px;font-weight:700;box-shadow:0 4px 14px rgba(233,69,96,.45);}
+.ring{--p:0;width:196px;height:196px;margin:18px auto 0;border-radius:50%;background:conic-gradient(#ff7d93 0,#e94560 calc(var(--p)*1%),rgba(255,255,255,.12) 0);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 16px rgba(233,69,96,.4));}
+.ring>div{width:164px;height:164px;border-radius:50%;background:radial-gradient(circle at 50% 25%,#22396b,#14213f);box-shadow:inset 0 2px 12px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring .score{font-size:50px;font-weight:800;line-height:1.3;}
+.ring small{font-size:13px;color:#cbd5f5;}
+.result-page .facts{border-radius:18px;padding:16px 4px;margin:-34px 14px 18px;box-shadow:0 12px 30px rgba(15,52,96,.2);}
+.result-page .facts div{flex-direction:column;align-items:center;gap:3px;}
+.result-page .facts div::before{order:0;font-size:19px;}
+.result-page .facts div:nth-child(1)::before{content:"📊";}
+.result-page .facts div:nth-child(2)::before{content:"✅";}
+.result-page .facts div:nth-child(3)::before{content:"⏱";}
+.result-page .facts b{order:1;font-size:21px;font-weight:800;color:#0f3460;}
+.result-page .facts span{order:2;font-size:12px;color:#777;}
+.result-page .result-card{background:none;padding:0;}
+.result-page .result-card .message{margin:0 0 14px;padding:16px 18px;border-radius:16px;border-right:5px solid currentColor;line-height:2;text-align:right;box-shadow:0 4px 14px rgba(0,0,0,.06);}
+.result-page .cheat{margin:0 0 14px;padding:10px;border-radius:14px;background:#ffebee;border:1px solid #ef9a9a;color:#b71c1c;font-size:15px;}
+.result-page br{display:none;}
+.result-page .btn-report,.result-page .btn-restart{display:block;width:100%;max-width:none;font-size:16px;padding:14px;border-radius:14px;margin:0 0 10px;transition:.2s;}
+.result-page .btn-report{box-shadow:0 8px 20px rgba(15,52,96,.25);}
+.result-page .btn-restart{background:#fff;color:#0f3460;border:2px solid #0f3460;}
+.result-page .btn-restart:hover{background:#e8eaf6;}
+`);
     const REPORT_CSS = `
 .link-report{width:100%;margin-top:12px;padding:12px;background:#fff;color:#0f3460;border:2px dashed #0f3460;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit;}
 .link-report:hover{background:#e8eaf6;}
@@ -985,14 +1032,27 @@ function buildExamHTML(){
 .show-pass{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#555;margin:4px 0 6px;cursor:pointer;}
 .show-pass input{width:auto;margin:0;}
 .btn-secondary{background:#eee!important;color:#333!important;}
-.rp-top{text-align:center;margin-bottom:14px;}
-.rp-top h2{color:#1a1a2e;font-size:22px;margin-bottom:4px;}
-.rp-sub{color:#0f3460;font-size:14.5px;font-weight:600;}
-.rp-student{background:linear-gradient(135deg,#fce4ec,#e8eaf6);border-right:5px solid #e94560;border-radius:14px;padding:12px 16px;font-size:14px;line-height:2;color:#333;margin-bottom:14px;}
-.rp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
-.rp-stat{background:#fff;border:1px solid #eee;border-radius:14px;padding:12px 6px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.05);}
-.rp-stat b{display:block;font-size:20px;color:#1a1a2e;margin-bottom:2px;}
-.rp-stat span{font-size:12.5px;color:#777;}
+.rp-top{text-align:center;background:radial-gradient(380px 200px at 90% -20%,rgba(233,69,96,.38),transparent 70%),linear-gradient(145deg,#1a1a2e 0%,#0f3460 100%);color:#fff;border-radius:22px;padding:24px 16px 20px;margin-bottom:16px;box-shadow:0 12px 30px rgba(15,52,96,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.rp-top h2{color:#fff;font-size:24px;font-weight:800;margin-bottom:6px;}
+.rp-sub{color:#cbd5f5;font-size:14px;font-weight:600;line-height:1.8;}
+.rp-student{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);}
+.rp-student div{padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:13px;color:#e8ecff;line-height:1.8;}
+.rp-student div.cheat{margin:0;background:#e94560;border-color:#e94560;color:#fff;font-size:13px;font-weight:700;}
+.rp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
+.rp-stat{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid #eee;border-radius:16px;padding:12px 6px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.06);}
+.rp-stat::before{order:0;width:34px;height:34px;border-radius:50%;background:#eef0fa;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:4px;}
+.rp-stat:nth-child(1)::before{content:"🎯";background:#fce4ec;}
+.rp-stat:nth-child(2)::before{content:"📊";}
+.rp-stat:nth-child(3)::before{content:"✅";background:#e8f5e9;}
+.rp-stat:nth-child(4)::before{content:"❌";background:#ffebee;}
+.rp-stat:nth-child(5)::before{content:"⚪";background:#fff3cd;}
+.rp-stat:nth-child(6)::before{content:"📝";}
+.rp-stat b{order:1;display:block;font-size:19px;font-weight:800;color:#1a1a2e;}
+.rp-stat span{order:2;font-size:12.5px;color:#777;}
+.rp-stat.s-main b{color:#e94560;}
+.rp-stat.s-ok b{color:#2e7d32;}
+.rp-stat.s-bad b{color:#c62828;}
+.rp-stat.s-blank b{color:#b8860b;}
 .rp-stat.s-main b{color:#e94560;font-size:22px;}
 .rp-stat.s-ok b{color:#2e7d32;}
 .rp-stat.s-bad b{color:#c62828;}
@@ -1041,14 +1101,13 @@ body{background:#fff!important;padding:0!important;display:block!important;}
 
     // login page
     html.push('<div id="loginPage" class="login-page">');
-    html.push('<div class="logo-badge">🔬</div>');
-    html.push('<h1>📚 ' + escapeHtml(state.topic) + '</h1>');
-    html.push('<h2>' + escapeHtml(state.lesson) + '</h2>');
-    html.push('<div class="info-box">');
-    html.push('<p>👩‍🏫 <strong>طراح آزمون:</strong> <span class="highlight">' + escapeHtml(state.designer) + '</span></p>');
-    if(state.desc){ html.push('<p>📝 ' + escapeHtml(state.desc) + '</p>'); }
-    html.push('</div>');
-    html.push('<div class="warning">⚠️ <strong>توجه مهم:</strong> ' + attemptsWarningText + '<br>⏱ زمان آزمون: <strong>' + toFa(state.duration) + ' دقیقه</strong><br>🧮 نمره کل آزمون: <strong>' + totalPoints + '</strong></div>');
+    html.push('<header class="hero"><div class="bubbles" aria-hidden="true"><i>الف</i><i class="on">ب</i><i>ج</i><i>د</i></div>');
+    html.push('<h1>' + escapeHtml(state.topic) + '</h1>');
+    html.push('<p class="hero-lesson">' + escapeHtml(state.lesson) + '</p>');
+    html.push('<p class="hero-designer">طراح آزمون: <b>' + escapeHtml(state.designer) + '</b></p></header>');
+    html.push('<dl class="facts"><div><dt>زمان (دقیقه)</dt><dd>' + toFa(state.duration) + '</dd></div><div><dt>تعداد سوال</dt><dd>' + toFa(qData.length) + '</dd></div><div><dt>نمره کل</dt><dd>' + toFa(totalPoints) + '</dd></div></dl>');
+    if(state.desc){ html.push('<p class="exam-desc">' + escapeHtml(state.desc) + '</p>'); }
+    html.push('<div class="rules"><strong>خروج از صفحه آزمون به منزله تقلب است.</strong>' + (onceOnly ? '<span>هر دانش‌آموز فقط یک بار می‌تواند در این آزمون شرکت کند.</span>' : '') + '</div>');
     html.push('<div id="errorMsg" class="error-msg"></div>');
     html.push('<input type="text" id="firstName" placeholder="نام" autocomplete="off">');
     html.push('<input type="text" id="lastName" placeholder="نام خانوادگی" autocomplete="off">');
@@ -1069,15 +1128,11 @@ body{background:#fff!important;padding:0!important;display:block!important;}
 
     // result page
     html.push('<div id="resultPage" class="result-page">');
-    html.push('<h2>🎉 نتیجه آزمون شما</h2>');
-    html.push('<div class="result-card" id="resultCard">');
-    html.push('<span class="score" id="finalScore">۰</span>');
-    html.push('<div class="detail" id="studentDetail"></div>');
-    html.push('<div class="detail" id="detailText"></div>');
-    html.push('<div class="detail">📊 درصد: <strong id="percentText">۰%</strong></div>');
-    html.push('<div class="detail">⏱ زمان سپری‌شده: <strong id="timeSpent">۰ دقیقه</strong></div>');
-    html.push('<div class="message" id="messageText"></div>');
-    html.push('</div>');
+    html.push('<header class="res-hero"><h2>نتیجه آزمون شما</h2><div class="detail" id="studentDetail"></div><div class="grade" id="gradeBadge"></div>');
+    html.push('<div class="ring" id="ring"><div><span class="score" id="finalScore">۰</span><small>از ' + toFa(totalPoints) + ' نمره</small></div></div></header>');
+    html.push('<div class="facts"><div><span>درصد</span><b id="percentText">۰</b></div><div><span>پاسخ درست</span><b id="detailText">۰</b></div><div><span>زمان (دقیقه)</span><b id="timeSpent">۰</b></div></div>');
+    html.push('<div class="result-card" id="resultCard"><div class="message" id="messageText"></div>');
+    html.push('<div class="cheat" id="cheatResult" style="display:none"></div></div>');
     if(reportOn){ html.push('<button class="btn-report" onclick="openGate(\'result\')">📄 مشاهده کارنامه</button><br>'); }
     html.push('<button class="btn-restart" onclick="resetExam()">🔄 بازگشت به صفحه ورود</button>');
     html.push('<div class="footer-note">آزمون‌ساز، کاری از گروه علوم تجربی استان آذربایجان شرقی — <a href="https://azarsam936-svg.github.io/quiz-maker/" target="_blank" rel="noopener" style="color:inherit;font-weight:bold;text-decoration:underline;">quiz-maker</a></div>');
@@ -1103,11 +1158,10 @@ body{background:#fff!important;padding:0!important;display:block!important;}
 
 <div id="reportPage" class="report-page">
 <div class="rp-top">
-<div class="logo-badge">📄</div>
 <h2>کارنامه آزمون</h2>
 <div class="rp-sub">` + escapeHtml(state.topic) + ' — ' + escapeHtml(state.lesson) + `</div>
-</div>
 <div class="rp-student" id="rpStudent"></div>
+</div>
 <div class="rp-stats" id="rpStats"></div>
 <div class="rp-filters no-print" id="rpFilters"></div>
 <div id="rpList"></div>
@@ -1122,6 +1176,7 @@ body{background:#fff!important;padding:0!important;display:block!important;}
     }
 
     html.push('</div>'); // container
+    html.push('<div id="guard"><div><p>⚠️ خروج از صفحه آزمون به منزله تقلب است.</p><small>زمان آزمون متوقف نمی‌شود.</small><button class="btn" onclick="backToExam()">بازگشت به آزمون</button></div></div>');
 
     // ---------- SCRIPT ----------
     html.push('<script>');
@@ -1158,7 +1213,7 @@ body{background:#fff!important;padding:0!important;display:block!important;}
     html.push('    var completed=JSON.parse(localStorage.getItem(KP+"completed_students")||"[]");');
     html.push('    if(completed.indexOf(studentKey)!==-1){showError("⚠️ این دانش‌آموز قبلاً در این آزمون شرکت کرده است.");return;}');
     html.push('    var deviceUsed=localStorage.getItem(KP+"device_used");');
-    html.push('    if(deviceUsed){showError("📱 از این دستگاه قبلاً برای شرکت در آزمون استفاده شده است.");return;}');
+    html.push('    if(deviceUsed){showError("شما قبلاً در این آزمون شرکت کرده‌اید.");return;}');
     html.push('    localStorage.setItem(KP+"student_key",studentKey);');
     html.push('    localStorage.setItem(KP+"device_used","yes");');
     html.push('  }');
@@ -1169,20 +1224,22 @@ body{background:#fff!important;padding:0!important;display:block!important;}
     html.push('  document.getElementById("examPage").style.display="block";');
     html.push('  document.getElementById("studentNameDisplay").textContent=studentFullName;');
     html.push('  document.getElementById("studentClassDisplay").textContent=studentClass;');
+    html.push('  startTime=Date.now();deadline=startTime+DURATION_SEC*1000;exitCount=0;away=false;');
+    html.push('  enterFull();try{history.pushState({exam:1},"");}catch(e){}');
+    html.push('  applyOrder(shuffledOrder());');
     html.push('  startTimer();');
     html.push('  currentQuestionIndex=0;');
     html.push('  renderQuestion();');
     html.push('  renderProgressBar();');
-    html.push('  startTime=Date.now();');
+    html.push('  saveSession();');
     html.push('}');
 
-    html.push('function startTimer(){');
-    html.push('  updateTimerDisplay();');
-    html.push('  timerInterval=setInterval(function(){');
-    html.push('    timeLeft--; updateTimerDisplay();');
-    html.push('    if(timeLeft<=0){clearInterval(timerInterval);alert("⏰ زمان شما به پایان رسید! آزمون به صورت خودکار ارسال می‌شود.");submitExam();}');
-    html.push('  },1000);');
+    html.push('function tick(){');
+    html.push('  if(!startTime||examFinished)return;');
+    html.push('  timeLeft=Math.max(0,Math.ceil((deadline-Date.now())/1000));updateTimerDisplay();');
+    html.push('  if(timeLeft<=0){submitExam();alert("⏰ زمان شما به پایان رسید! آزمون به صورت خودکار ارسال شد.");}');
     html.push('}');
+    html.push('function startTimer(){clearInterval(timerInterval);timerInterval=setInterval(tick,500);tick();}');
     html.push('function pad2(n){n=Math.floor(n);return (n<10?"0":"")+n;}');
     html.push('function updateTimerDisplay(){');
     html.push('  var m=Math.floor(timeLeft/60), s=timeLeft%60;');
@@ -1205,7 +1262,7 @@ body{background:#fff!important;padding:0!important;display:block!important;}
     html.push('    var div=document.createElement("div");');
     html.push('    div.className="option";');
     html.push('    if(userAnswer!==undefined){');
-    html.push('      div.classList.add("disabled");');
+    html.push('      if(SHOW_CORRECT){div.classList.add("disabled");}');
     html.push('      if(SHOW_CORRECT){');
     html.push('        if(idx===q.correctIndex){div.classList.add("correct");}');
     html.push('        else if(idx===userAnswer){div.classList.add("wrong");}');
@@ -1214,7 +1271,7 @@ body{background:#fff!important;padding:0!important;display:block!important;}
     html.push('    var lb=document.createElement("span");lb.className="label";lb.textContent=OPT_LABELS[idx]+")";');
     html.push('    div.appendChild(lb);div.appendChild(document.createTextNode(" "+opt));');
     html.push('    div.dataset.idx=idx;');
-    html.push('    if(userAnswer===undefined){div.onclick=function(){selectOption(this);};}');
+    html.push('    if(userAnswer===undefined||!SHOW_CORRECT){div.onclick=function(){selectOption(this);};}');
     html.push('    container.appendChild(div);');
     html.push('  });');
     html.push('  var eb=document.getElementById("explainBox");');
@@ -1234,7 +1291,7 @@ body{background:#fff!important;padding:0!important;display:block!important;}
 
     html.push('function selectOption(el){');
     html.push('  var idx=parseInt(el.dataset.idx);');
-    html.push('  userAnswers[currentQuestionIndex]=idx;');
+    html.push('  userAnswers[currentQuestionIndex]=idx;saveSession();');
     html.push('  renderProgressBar();');
     html.push('  renderQuestion();');
     html.push('}');
@@ -1264,7 +1321,9 @@ body{background:#fff!important;padding:0!important;display:block!important;}
 
     html.push('function submitExam(){');
     html.push('  if(examFinished)return;');
-    html.push('  examFinished=true;');
+    html.push('  examFinished=true;clearSession();leaveFull();');
+    html.push('  document.getElementById("guard").style.display="none";');
+    html.push('  var cb=document.getElementById("cheatResult");cb.textContent=cheatText(exitCount);cb.style.display=exitCount?"block":"none";');
     html.push('  clearInterval(timerInterval);');
     html.push('  var earned=0, correctCount=0;');
     html.push('  for(var i=0;i<QUESTIONS.length;i++){');
@@ -1272,15 +1331,17 @@ body{background:#fff!important;padding:0!important;display:block!important;}
     html.push('  }');
     html.push('  earned=Math.round(earned*100)/100;');
     html.push('  var percent=TOTAL_POINTS>0?(earned/TOTAL_POINTS)*100:0;');
-    html.push('  var endTime=Date.now();');
+    html.push('  var endTime=Math.min(Date.now(),deadline);');
     html.push('  var elapsedMinutes=Math.floor((endTime-startTime)/60000);');
     html.push('  document.getElementById("examPage").style.display="none";');
     html.push('  document.getElementById("resultPage").style.display="block";');
     html.push('  document.getElementById("studentDetail").textContent="👤 "+studentFullName+" | کلاس: "+studentClass;');
-    html.push('  document.getElementById("finalScore").textContent=earned+" از "+TOTAL_POINTS;');
-    html.push('  document.getElementById("detailText").textContent=correctCount+" پاسخ درست از "+QUESTIONS.length+" سوال";');
-    html.push('  document.getElementById("percentText").textContent=percent.toFixed(1)+"%";');
-    html.push('  document.getElementById("timeSpent").textContent=elapsedMinutes+" دقیقه";');
+    html.push('  document.getElementById("finalScore").textContent=earned.toLocaleString("fa-IR");');
+    html.push('  var ringEl=document.getElementById("ring"),gt=Math.min(100,percent),t0=null;(function anim(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/1100);k=1-Math.pow(1-k,3);ringEl.style.setProperty("--p",gt*k);if(k<1)requestAnimationFrame(anim);})(performance.now());');
+    html.push('  document.getElementById("gradeBadge").textContent=percent>=90?"🏆 عالی":percent>=70?"⭐ خیلی خوب":percent>=50?"👍 خوب":"📚 نیاز به تلاش بیشتر";');
+    html.push('  document.getElementById("detailText").textContent=correctCount.toLocaleString("fa-IR")+" از "+QUESTIONS.length.toLocaleString("fa-IR");');
+    html.push('  document.getElementById("percentText").textContent=percent.toLocaleString("fa-IR",{maximumFractionDigits:1})+"٪";');
+    html.push('  document.getElementById("timeSpent").textContent=elapsedMinutes.toLocaleString("fa-IR");');
     html.push('  if(typeof onExamFinished==="function"){onExamFinished(earned,correctCount,percent);}');
     html.push('  var messageEl=document.getElementById("messageText");');
     html.push('  if(percent>=90){messageEl.textContent="🎉 عالی! تو یک ستاره‌ای! این نتیجه نشان‌دهنده تسلط کامل شماست.";messageEl.className="message excellent";}');
@@ -1297,7 +1358,7 @@ body{background:#fff!important;padding:0!important;display:block!important;}
     html.push('}');
 
     html.push('function resetExam(){');
-    html.push('  currentQuestionIndex=0; userAnswers={}; timeLeft=DURATION_SEC; examFinished=false; startTime=null;');
+    html.push('  clearSession(); exitCount=0; away=false; currentQuestionIndex=0; userAnswers={}; timeLeft=DURATION_SEC; examFinished=false; startTime=null;');
     html.push('  clearInterval(timerInterval);');
     html.push('  document.getElementById("resultPage").style.display="none";');
     html.push('  document.getElementById("loginPage").style.display="block";');
@@ -1307,6 +1368,73 @@ body{background:#fff!important;padding:0!important;display:block!important;}
     html.push('  document.getElementById("classNumber").value="";');
     html.push('  document.getElementById("errorMsg").style.display="none";');
     html.push('}');
+    const GUARD_JS = String.raw`
+var exitCount = 0, away = false, deadline = 0;
+var SKEY = KP + "session";
+var ORIG = QUESTIONS.slice(), order = null;
+function applyOrder(o){
+  order=(o&&o.length===ORIG.length)?o:ORIG.map(function(q,i){return i;});
+  QUESTIONS=order.map(function(i){return ORIG[i];});
+}
+function shuffledOrder(){
+  var o=ORIG.map(function(q,i){return i;});
+  for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=o[i];o[i]=o[j];o[j]=t;}
+  return o;
+}
+function examRunning(){ return !!startTime && !examFinished; }
+function saveSession(){
+  if(!examRunning()){return;}
+  try{localStorage.setItem(SKEY,JSON.stringify({first:studentFirst,last:studentLast,cls:studentClass,
+    answers:userAnswers,index:currentQuestionIndex,start:startTime,deadline:deadline,exits:exitCount,away:away,order:order}));}catch(e){}
+}
+function clearSession(){ try{localStorage.removeItem(SKEY);}catch(e){} }
+function enterFull(){
+  var el=document.documentElement, f=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(f){try{var r=f.call(el);if(r&&r.catch){r.catch(function(){});}}catch(e){}}
+}
+function leaveFull(){
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+    var f=document.exitFullscreen||document.webkitExitFullscreen;
+    try{var r=f.call(document);if(r&&r.catch){r.catch(function(){});}}catch(e){}
+  }
+}
+function showGuard(){ document.getElementById("guard").style.display="flex"; }
+function markExit(){
+  if(!examRunning()||away){return;}
+  away=true;exitCount++;saveSession();showGuard();
+}
+function backToExam(){
+  away=false;enterFull();
+  document.getElementById("guard").style.display="none";
+  try{history.pushState({exam:1},"");}catch(e){}
+  saveSession();tick();
+}
+function cheatText(n){ return "تقلب: "+Number(n).toLocaleString("fa-IR"); }
+document.addEventListener("visibilitychange",function(){if(document.hidden){markExit();}else{tick();}});
+window.addEventListener("blur",markExit);
+window.addEventListener("pagehide",markExit);
+function onFull(){if(!document.fullscreenElement&&!document.webkitFullscreenElement){markExit();}}
+document.addEventListener("fullscreenchange",onFull);
+document.addEventListener("webkitfullscreenchange",onFull);
+window.addEventListener("popstate",function(){if(examRunning()){try{history.pushState({exam:1},"");}catch(e){}markExit();}});
+window.addEventListener("beforeunload",function(e){if(examRunning()){e.preventDefault();e.returnValue="";}});
+document.addEventListener("contextmenu",function(e){if(examRunning()){e.preventDefault();}});
+(function resume(){
+  var d=null;
+  try{d=JSON.parse(localStorage.getItem(SKEY)||"null");}catch(e){}
+  if(!d){return;}
+  studentFirst=d.first;studentLast=d.last;studentClass=d.cls;studentFullName=d.first+" "+d.last;
+  applyOrder(d.order);userAnswers=d.answers||{};currentQuestionIndex=d.index||0;startTime=d.start;deadline=d.deadline;
+  exitCount=(d.exits||0)+(d.away?0:1);away=true;
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("examPage").style.display="block";
+  document.getElementById("studentNameDisplay").textContent=studentFullName;
+  document.getElementById("studentClassDisplay").textContent=studentClass;
+  saveSession();renderQuestion();renderProgressBar();
+  if(Date.now()>=deadline){submitExam();}else{showGuard();startTimer();}
+})();
+`;
+    html.push(GUARD_JS);
     const REPORT_JS = String.raw`
 var lastRecord = null;
 var gateMode = "result";
@@ -1328,7 +1456,7 @@ function repKey(f,l,c){return KP+"report_"+keyPart(f)+"|"+keyPart(l)+"|"+keyPart
 function onExamFinished(earned,correctCount,percent){
   var rec={first:studentFirst,last:studentLast,cls:studentClass,name:studentFullName,
     answers:JSON.parse(JSON.stringify(userAnswers)),earned:earned,correct:correctCount,percent:percent,
-    sec:Math.max(0,Math.round((Date.now()-startTime)/1000)),ts:Date.now()};
+    sec:Math.max(0,Math.round((Math.min(Date.now(),deadline)-startTime)/1000)),ts:Date.now(),exits:exitCount,order:order};
   lastRecord=rec;
   try{localStorage.setItem(repKey(studentFirst,studentLast,studentClass),JSON.stringify(rec));}catch(e){}
 }
@@ -1401,6 +1529,7 @@ function statBox(cls,val,label){
 }
 
 function renderReport(rec){
+  applyOrder(rec.order);
   var ans=rec.answers||{};
   var nCorrect=0,nWrong=0,nBlank=0,earned=0;
   var list=document.getElementById("rpList");
@@ -1450,6 +1579,8 @@ function renderReport(rec){
   stu.appendChild(mk("div","","👤 "+(rec.name||"")+"  |  کلاس: "+(rec.cls||"")));
   var dt=fmtDate(rec.ts);
   stu.appendChild(mk("div","","🗓 "+dt+"  |  ⏱ مدت پاسخ‌گویی: "+fmtDur(rec.sec||0)));
+
+  if(rec.exits){stu.appendChild(mk("div","cheat",cheatText(rec.exits)));}
 
   var stats=document.getElementById("rpStats");
   stats.innerHTML="";
